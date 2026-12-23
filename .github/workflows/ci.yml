@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Ruff lint
+        run: ruff check .
+
+      - name: Ruff format
+        run: ruff format --check .
+
+      - name: Pytest
+        run: pytest
+
+  shellcheck:
+    name: ShellCheck (install.sh)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck scripts/install.sh
+
+  compose-validate:
+    name: Compose config (gateway)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker compose config
+        run: docker compose -f infra/docker-compose.gateway.yml config -q
+
+  docker-smoke:
+    name: Docker smoke test (init + provision + destroy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Forge init
+        run: forge init
+      - name: Forge provision (sample tenant)
+        run: forge provision --tenant ci-demo --domain ci-demo.example.com --plan starter --yes
+      - name: Forge list
+        run: forge list
+      - name: Assert the sample app answers inside the gateway network
+        run: |
+          docker run --rm --network forge_gateway_net curlimages/curl:latest \
+            -fsS http://app-ci-demo:8080/healthz | grep -q '"status":"ok"'
+      - name: Forge destroy
+        run: forge destroy --tenant ci-demo --purge-volumes --yes

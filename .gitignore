@@ -1,0 +1,30 @@
+# --- secrets / operator configuration -----------------------------------------
+.env
+tenants/*/.env
+tenants/**/*.key
+
+# --- generated tenant state (recreate with `forge provision`) ------------------
+tenants/*
+!tenants/.gitkeep
+
+# --- backups -------------------------------------------------------------------
+backups/
+
+# --- python --------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- editors / OS --------------------------------------------------------------
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

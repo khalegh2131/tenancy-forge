@@ -1,0 +1,136 @@
+# tenancy-forge — tenant stack for "{{ tenant }}" (domain: {{ domain }})
+#
+# GENERATED FILE — re-rendered by `forge scale`. Do not edit by hand.
+#
+# Isolation model
+#   - `app`  : joins tenant_<id>_internal (talks to its own DB) AND
+#              forge_gateway_net (the only path to the public Internet).
+#   - `db`   : joins ONLY tenant_<id>_internal, publishes no ports, and the
+#              network is `internal: true` so the database has no egress.
+#   - Every resource is name-spaced by the tenant id and labelled
+#     `forge.tenant=<id>` so the CLI can always find it.
+
+name: forge-{{ tenant }}
+
+services:
+  app:
+    image: {{ app_image | tojson }}
+{% if app_command %}
+    command: {{ app_command | tojson }}
+{% endif %}
+    user: {{ app_user | tojson }}
+    restart: unless-stopped
+    labels:
+      forge.managed: "true"
+      forge.tenant: {{ tenant | tojson }}
+      forge.role: "app"
+    environment:
+      TENANT_ID: {{ tenant | tojson }}
+      TENANT_DOMAIN: {{ domain | tojson }}
+      APP_PORT: "${APP_PORT}"
+      DATABASE_URL: "postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}"
+      JWT_SECRET: "${JWT_SECRET}"
+{% if app_writable_rootfs %}
+    read_only: false
+{% else %}
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+{% endif %}
+{% if app_data_volume %}
+    volumes:
+      - app_data:/data
+{% endif %}
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      internal:
+      gateway:
+        aliases:
+          - app-{{ tenant }}
+    healthcheck:
+      test: {{ app_healthcheck | tojson }}
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    depends_on:
+      db:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "{{ cpu }}"
+          memory: {{ ram }}
+          pids: 256
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    labels:
+      forge.managed: "true"
+      forge.tenant: {{ tenant | tojson }}
+      forge.role: "db"
+    environment:
+      POSTGRES_USER: "${POSTGRES_USER}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+      POSTGRES_DB: "${POSTGRES_DB}"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    # Deliberately NO `ports:` — the database is reachable only from `app`
+    # over the tenant's internal network.
+    networks:
+      - internal
+    cap_drop:
+      - ALL
+    cap_add:
+      # Minimum set required by the official postgres entrypoint (chown + drop privileges)
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    security_opt:
+      - no-new-privileges:true
+    shm_size: 128m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: "{{ db_cpu }}"
+          memory: {{ db_ram }}
+          pids: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  internal:
+    name: tenant_{{ tenant }}_internal
+    driver: bridge
+    # No default gateway on this network: containers attached ONLY to it
+    # (`db`) cannot reach the Internet or any other tenant network.
+    internal: true
+  gateway:
+    name: forge_gateway_net
+    external: true
+
+volumes:
+  db_data:
+    name: vol_db_{{ tenant }}
+  app_data:
+    name: vol_data_{{ tenant }}
