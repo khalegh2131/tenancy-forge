@@ -18,9 +18,11 @@ services:
       forge.managed: "true"
       forge.role: "gateway"
     ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
+      # Host ports are configurable so the gateway can also run on hosts that
+      # already use 80/443 (e.g. CI runners). Production defaults: 80/443.
+      - "${FORGE_HTTP_PORT:-80}:80"
+      - "${FORGE_HTTPS_PORT:-443}:443"
+      - "${FORGE_HTTPS_PORT:-443}:443/udp"
     environment:
       # Optional: used for Let's Encrypt expiry notices (read from project .env)
       ACME_EMAIL: ${ACME_EMAIL:-}

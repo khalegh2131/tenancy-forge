@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tenancy-forge — one-shot VPS bootstrap for Ubuntu 22.04/24.04 and Debian 12/13.
 #
-#   curl -fsSL https://raw.githubusercontent.com/<owner>/tenancy-forge/main/scripts/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/khalegh2131/tenancy-forge/main/scripts/install.sh | bash
 #
 # The script is idempotent: re-running it only re-verifies prerequisites and
 # re-applies the gateway stack.

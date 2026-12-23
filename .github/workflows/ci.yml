@@ -56,6 +56,10 @@ jobs:
   docker-smoke:
     name: Docker smoke test (init + provision + destroy)
     runs-on: ubuntu-latest
+    env:
+      # GitHub runners already use 80/443.
+      FORGE_HTTP_PORT: "8080"
+      FORGE_HTTPS_PORT: "8443"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

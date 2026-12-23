@@ -9,8 +9,6 @@
 [![Caddy](https://img.shields.io/badge/caddy-v2-1F88C5?logo=caddy&logoColor=white)](https://caddyserver.com/)
 [![Code style: Ruff](https://img.shields.io/badge/code%20style-ruff-261230?logo=ruff&logoColor=white)](https://docs.astral.sh/ruff/)
 
-> Replace `khalegh2131` in the badges and in `pyproject.toml` with your GitHub user or organisation after forking.
-
 `tenancy-forge` turns a single VPS into a multi-tenant hosting platform. Each
 `forge provision` call creates a fully separated stack for one customer:
 
@@ -328,4 +326,21 @@ backup passphrases.
 
 ## License
 
-[MIT](LICENSE) © 2026 tenancy-forge contributors
+## Author & commercial work
+
+**Khaleq Salehi** — DevOps & Infrastructure Engineer
+
+| | |
+| --- | --- |
+| Email | [khaleq.sa@gmail.com](mailto:khaleq.sa@gmail.com) |
+| Phone / WhatsApp / Telegram | [+98 912 014 3697](tel:+989120143697) · [WhatsApp](https://wa.me/989120143697) · [Telegram](https://t.me/+989120143697) |
+| GitHub | [@khalegh2131](https://github.com/khalegh2131) |
+
+> [!IMPORTANT]
+> **This repository is a portfolio reference — an MVP built to demonstrate how production multi-tenant platforms are engineered.** The full, production-grade platform is delivered per engagement: dedicated or highly-available deployments, custom application images, CI/CD integration, monitoring and alerting, off-site backup strategy, hardening and SLA-backed operations.
+>
+> **Projects are accepted from companies of every size** — startups, agencies, SaaS vendors and enterprises. If you need isolated, automated tenant infrastructure, contact me with your requirements and you will receive a scoped architecture and a fixed delivery plan.
+
+## License
+
+[MIT](LICENSE) © 2026 Khaleq Salehi
