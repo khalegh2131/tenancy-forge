@@ -44,9 +44,9 @@ dev = [
 forge = "core.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/your-org/tenancy-forge"
-Documentation = "https://github.com/your-org/tenancy-forge#readme"
-Issues = "https://github.com/your-org/tenancy-forge/issues"
+Homepage = "https://github.com/khalegh2131/tenancy-forge"
+Documentation = "https://github.com/khalegh2131/tenancy-forge#readme"
+Issues = "https://github.com/khalegh2131/tenancy-forge/issues"
 
 # templates/ and infra/ are data directories that ship next to the package so a
 # wheel install works outside a git checkout.

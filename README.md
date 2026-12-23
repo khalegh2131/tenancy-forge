@@ -2,14 +2,14 @@
 
 **Provision an isolated, SSL-terminated Docker tenant — app + PostgreSQL + private network + resource caps + backups — with one command.**
 
-[![CI](https://github.com/your-org/tenancy-forge/actions/workflows/ci.yml/badge.svg)](https://github.com/your-org/tenancy-forge/actions/workflows/ci.yml)
+[![CI](https://github.com/khalegh2131/tenancy-forge/actions/workflows/ci.yml/badge.svg)](https://github.com/khalegh2131/tenancy-forge/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue?logo=python&logoColor=white)](pyproject.toml)
 [![Docker](https://img.shields.io/badge/docker-compose%20v2-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/compose/)
 [![Caddy](https://img.shields.io/badge/caddy-v2-1F88C5?logo=caddy&logoColor=white)](https://caddyserver.com/)
 [![Code style: Ruff](https://img.shields.io/badge/code%20style-ruff-261230?logo=ruff&logoColor=white)](https://docs.astral.sh/ruff/)
 
-> Replace `your-org` in the badges and in `pyproject.toml` with your GitHub user or organisation after forking.
+> Replace `khalegh2131` in the badges and in `pyproject.toml` with your GitHub user or organisation after forking.
 
 `tenancy-forge` turns a single VPS into a multi-tenant hosting platform. Each
 `forge provision` call creates a fully separated stack for one customer:
@@ -85,7 +85,7 @@ Key properties of the topology:
 **1. Get the code** (Ubuntu 22.04/24.04 or Debian 12/13 VPS, 1 vCPU / 1 GB minimum)
 
 ```bash
-git clone https://github.com/your-org/tenancy-forge.git
+git clone https://github.com/khalegh2131/tenancy-forge.git
 cd tenancy-forge
 ```
 
